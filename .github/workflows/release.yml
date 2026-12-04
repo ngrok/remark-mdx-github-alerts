@@ -40,6 +40,8 @@ jobs:
       # publisher on npmjs.com must name ngrok/remark-mdx-github-alerts and release.yml. npm adds
       # provenance on its own. Why no token: a stale token makes a failed OIDC
       # exchange fall back to it, and npm then reports a 404.
+      # Do not put a `_:` key in changeset frontmatter. Action v2.1.2 bundles an
+      # old changeset parser that reads `_` as a package name and fails the run.
       - name: Create Release Pull Request or Publish to npm
         id: changesets
         uses: changesets/action@v2.1.2
